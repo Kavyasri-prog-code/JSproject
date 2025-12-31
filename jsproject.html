@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    body {
+  background-color: #f2f2f2;
+  font-family: Arial, sans-serif;
+}
+
+.quiz-container {
+  background-color: white;
+  width: 400px;
+  margin: 100px auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+h2 {
+  margin-bottom: 15px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  margin: 10px 0;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h2 id="question">Question text</h2>
+
+    <ul>
+      <li>
+        <input type="radio" name="answer" class="answer" id="a">
+        <label for="a" id="a_text">Answer A</label>
+      </li>
+      <li>
+        <input type="radio" name="answer" class="answer" id="b">
+        <label for="b" id="b_text">Answer B</label>
+      </li>
+      <li>
+        <input type="radio" name="answer" class="answer" id="c">
+        <label for="c" id="c_text">Answer C</label>
+      </li>
+      <li>
+        <input type="radio" name="answer" class="answer" id="d">
+        <label for="d" id="d_text">Answer D</label>
+      </li>
+    </ul>
+
+    <button id="submit">Submit</button>
+  </div>
+
+  <script>const quizData = [
+  {
+    question: "1. Which language runs in a web browser?",
+    a: "Java",
+    b: "C",
+    c: "Python",
+    d: "JavaScript",
+    correct: "d"
+  },
+  {
+    question: "2. What does HTML stand for?",
+    a: "Hypertext Markup Language",
+    b: "Hypertext Markdown Language",
+    c: "Hyperloop Machine Language",
+    d: "Helicopters Text Markup Language",
+    correct: "a"
+  },
+  {
+    question: "3. What does CSS stand for?",
+    a: "Central Style Sheets",
+    b: "Cascading Style Sheets",
+    c: "Computer Style Sheets",
+    d: "Creative Style Sheets",
+    correct: "b"
+  },
+  {
+    question: "4. Which HTML tag is used to link JavaScript file?",
+    a: "<js>",
+    b: "<script>",
+    c: "<javascript>",
+    d: "<link>",
+    correct: "b",
+  },
+  {
+    question: "5.Which symbol is used for comments in JavaScript?",
+    a: "<!-- -->",
+    b: "/* */",
+    c: "//",
+    d: "**",
+    correct: "c",
+  },
+  {
+    question: "6. Which CSS property changes text color?",
+    a: "font-style",
+    b: "color",
+    c: "text-color",
+    d: "background",
+    correct: "b",
+  },
+  {
+    question: "7. How do you create a function in JavaScript?",
+    a: "function myFunc()",
+    b: "create myFunc()",
+    c: "def myFunc()",
+    d: "func myFunc()",
+    correct: "a",
+  },
+  {
+    question: "8. Which HTML tag is used for the largest heading?",
+    a: "<h6>",
+    b: "<head>",
+    c: "<h1>",
+    d: "<heading>",
+    correct: "c",
+  },
+  {
+    question: "9. Which keyword is used to declare a variable in JavaScript?",
+    a: "int",
+    b: "var",
+    c: "string",
+    d: "float",
+    correct: "b",
+  },
+  {
+    question: "10. Which CSS property controls the spacing inside an element?",
+    a: "margin",
+    b: "border",
+    c: "padding",
+    d: "spacing",
+    correct: "c",
+  }
+];
+
+let currentQuiz = 0;
+let score = 0;
+
+const questionEl = document.getElementById("question");
+const answerEls = document.querySelectorAll(".answer");
+const a_text = document.getElementById("a_text");
+const b_text = document.getElementById("b_text");
+const c_text = document.getElementById("c_text");
+const d_text = document.getElementById("d_text");
+const submitBtn = document.getElementById("submit");
+
+loadQuiz();
+
+function loadQuiz() {
+  deselectAnswers();
+
+  const currentQuizData = quizData[currentQuiz];
+  questionEl.innerText = currentQuizData.question;
+  a_text.innerText = currentQuizData.a;
+  b_text.innerText = currentQuizData.b;
+  c_text.innerText = currentQuizData.c;
+  d_text.innerText = currentQuizData.d;
+}
+
+function deselectAnswers() {
+  answerEls.forEach(answer => answer.checked = false);
+}
+
+function getSelected() {
+  let answer;
+  answerEls.forEach(ans => {
+    if (ans.checked) {
+      answer = ans.id;
+    }
+  });
+  return answer;
+}
+
+submitBtn.addEventListener("click", () => {
+  const answer = getSelected();
+
+  if (answer) {
+    if (answer === quizData[currentQuiz].correct) {
+      score++;
+    }
+
+    currentQuiz++;
+
+    // 👉 NEXT QUESTION automatically
+    if (currentQuiz < quizData.length) {
+      loadQuiz();
+    } else {
+      document.querySelector(".quiz-container").innerHTML =
+        `<h2>You scored ${score}/${quizData.length}</h2>
+         <button onclick="location.reload()">Restart</button>`;
+    }
+  } else {
+    alert("Please select an answer!");
+  }
+});
+</script>
+</body>
+</html>
+
